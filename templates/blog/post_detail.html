@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} | CMS Blog{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; padding: 4rem 1.5rem;">
+    <header style="text-align: center; margin-bottom: 3rem;">
+        <div style="margin-bottom: 1rem;">
+            <span
+                style="background-color: var(--background-color); color: var(--primary-color); padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.875rem;">
+                {{ post.category.name }}
+            </span>
+        </div>
+        <h1 style="font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem;">
+            {{ post.title }}
+        </h1>
+
+        <div
+            style="display: flex; justify-content: center; align-items: center; gap: 2rem; color: var(--secondary-color);">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                {% if post.author.avatar %}
+                <img src="{{ post.author.avatar.url }}" alt="{{ post.author.user.username }}"
+                    style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                {% endif %}
+                <div style="text-align: left;">
+                    <div style="font-weight: 600; color: var(--text-color);">{{
+                        post.author.user.get_full_name|default:post.author.user.username }}</div>
+                    <div style="font-size: 0.875rem;">Author</div>
+                </div>
+            </div>
+            <div>
+                <div style="font-weight: 600; color: var(--text-color);">{{ post.created_at|date:"F j, Y" }}</div>
+                <div style="font-size: 0.875rem;">Published</div>
+            </div>
+        </div>
+    </header>
+
+    {% if post.image %}
+    <div style="margin-bottom: 3rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md);">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width: 100%; height: auto; display: block;">
+    </div>
+    {% endif %}
+
+    <div class="prose" style="font-size: 1.125rem; line-height: 1.8;">
+        {{ post.content|linebreaks }}
+    </div>
+
+    <!-- Author Bio Section -->
+    {% if post.author.bio %}
+    <div
+        style="margin-top: 4rem; padding: 2rem; background: var(--surface-color); border-radius: var(--radius); border: 1px solid var(--border-color); display: flex; gap: 1.5rem; align-items: start;">
+        {% if post.author.avatar %}
+        <img src="{{ post.author.avatar.url }}" alt="{{ post.author.user.username }}"
+            style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+        {% endif %}
+        <div>
+            <h3 style="margin-bottom: 0.5rem;">About the Author</h3>
+            <p style="color: var(--secondary-color);">{{ post.author.bio }}</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

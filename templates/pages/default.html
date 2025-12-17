@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }} | CMS Core{% endblock %}
+
+{% block meta_description %}{{ page.meta_description }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="page-content" style="max-width: 800px; margin: 0 auto;">
+        <header style="margin-bottom: 2rem; text-align: left;">
+            <h1 style="font-size: 2.5rem; font-weight: 800;">{{ page.title }}</h1>
+            <p class="text-muted" style="color: var(--secondary-color); font-size: 0.9rem;">
+                Last updated: {{ page.updated_at|date:"F j, Y" }}
+            </p>
+        </header>
+
+        <div class="prose">
+            {{ page.content|linebreaks }}
+        </div>
+    </article>
+</div>
+{% endblock %}

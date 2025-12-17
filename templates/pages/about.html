@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page.title }}{% endblock %}
+
+{% block content %}
+<section class="hero" style="background: var(--surface-color); padding: 5rem 0;">
+    <div class="container">
+        <h1 style="font-size: 4rem; margin-bottom: 2rem;">{{ page.title }}</h1>
+        <div class="prose" style="font-size: 1.2rem; max-width: 800px; margin: 0 auto; color: var(--secondary-color);">
+            {{ page.content|linebreaks }}
+        </div>
+
+        <div class="cta-group" style="margin-top: 3rem;">
+            <a href="/contact" class="btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Get In Touch</a>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="padding: 4rem 0;">
+    <div class="card-grid">
+        {% for section in page.sections.all %}
+        <div class="card">
+            {% if section.image %}
+            <img src="{{ section.image.url }}" alt="{{ section.title }}"
+                style="width: 100%; height: auto; border-radius: var(--radius); margin-bottom: 1rem;">
+            {% endif %}
+            <h3>{{ section.title }}</h3>
+            <p>{{ section.content }}</p>
+        </div>
+        {% empty %}
+        <div class="card">
+            <h3>Our Mission</h3>
+            <p>To provide excellent CMS solutions.</p>
+        </div>
+        <div class="card">
+            <h3>Our Vision</h3>
+            <p>Empowering content creators worldwide.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
